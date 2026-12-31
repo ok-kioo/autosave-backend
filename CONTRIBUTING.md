@@ -4,7 +4,7 @@ Regras que envolvem o processo de desenvolvimento e contribuição do projeto, a
 
 ---
 
-## 🔀 Estratégia de Branches
+## Estratégia de Branches
 
 -   **`main`** → Código em produção.
     -   Protegida por ruleset, **não permite push force e nem contribuições diretas**.
@@ -32,7 +32,7 @@ Regras que envolvem o processo de desenvolvimento e contribuição do projeto, a
 
 ---
 
-## 💻 Fluxo de Desenvolvimento
+## Fluxo de Desenvolvimento
 
 **1. Crie uma branch a partir de `development`:**
 ```
@@ -59,18 +59,7 @@ Regras do PR:
 
 ---
 
-## ✅ Revisão de Código
-
--   Todo PR precisa de, no mínimo, **2 aprovações**.
--   Não pode ser aprovado pelo próprio autor.
-
-O merge só é liberado quando:
--   O pipeline de CI/CD passou com sucesso.
--   Nenhum reviewer bloqueou a alteração.
-
----
-
-## 🚀 Deploy
+## Deploy
 
 -   **`development`** → Ambiente de Desenvolvimento.
 -   **`homologation`** → Ambiente de Homologação.

@@ -1,339 +1,263 @@
-# 🎮 AutoSave Backend
+# AutoSave Backend
 
-> API backend em Spring Boot para a AutoSave, uma newsletter/clube exclusivo para entusiastas de games, com envio diário de notícias do mundo gamer.
+[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)](https://github.com/ok-kioo/autosave-backend)
+[![Licença](https://img.shields.io/badge/licença-MIT-blue)](LICENSE)
+[![Versão](https://img.shields.io/badge/versão-1.0.0--SNAPSHOT-informational)](https://github.com/ok-kioo/autosave-backend/releases)
+[![Contribuições](https://img.shields.io/badge/contribuições-abertas-brightgreen)](CONTRIBUTING.md)
 
-## 📋 Sobre o projeto
-
-AutoSave é a API que sustenta uma newsletter voltada para o público gamer. O sistema permite criar e gerenciar conteúdos de e-mail, organizá-los em campanhas, submetê-las a um fluxo de revisão, e distribuí-las aos assinantes através de planos de assinatura pagos.
-
-Explique de forma simples:
-
-- O que o projeto faz: gerencia usuários, planos de assinatura, contratos, conteúdos e campanhas de e-mail (com fluxo de revisão/aprovação), pagamentos (cartão de crédito e Pix, via Mercado Pago) e o envio efetivo dos e-mails (via Amazon SES);
-- Para quem ele foi desenvolvido: para a operação da newsletter AutoSave, atendendo tanto a equipe interna (editores, revisores, administradores) quanto os assinantes finais;
-- Qual problema resolve: centraliza a criação de conteúdo, a governança de revisão editorial, a cobrança recorrente de assinaturas e a entrega de e-mails em uma única API robusta e escalável;
-- Quais são seus principais diferenciais: arquitetura modular orientada a domínio, padrão *Outbox* para garantir consistência entre banco relacional e mensageria, uso de grafo (Neo4j) para modelar interações dos leitores com as campanhas (visualizações, curtidas e comentários), autenticação via JWT com controle de papéis (roles) e integração nativa com gateway de pagamento.
-
-### 🎯 Objetivos
-
-- Automatizar a criação, revisão e envio de campanhas de newsletter para o público gamer;
-- Gerenciar de ponta a ponta o ciclo de assinatura: planos, contratos, cobrança e métodos de pagamento;
-- Oferecer uma API segura, documentada e testável para consumo pelo front-end da AutoSave.
+API em Spring Boot para uma newsletter e clube exclusivo voltado a entusiastas de games, com criação de conteúdo, gestão de assinaturas, pagamentos e distribuição diária de notícias.
 
 ---
 
-## ✨ Funcionalidades
+## Sobre
 
-- ✅ Autenticação de usuários via JWT (login) e controle de acesso por papéis (`ADMIN`, `EDITOR`, `REVIEWER`, `VIEWER`, `BILLING_MANAGER`)
-- ✅ CRUD de usuários (criação, atualização, atualização de papel e exclusão)
-- ✅ Gestão de conteúdos de e-mail (criação, atualização, listagem, exclusão)
-- ✅ Gestão de campanhas de e-mail, com fluxo de revisão/aprovação (`EmailCampaignReview`)
-- ✅ Interações de leitores com as campanhas via Neo4j: registro de visualizações, curtidas e comentários (com respostas em thread)
-- ✅ Gestão de planos de assinatura (`SubscriptionPlan`) e de contratos de plano (`PlanContract`), incluindo cancelamento e reembolso
-- ✅ Gestão de métodos de pagamento (cartão de crédito e Pix)
-- ✅ Integração com o gateway Mercado Pago, incluindo endpoint de *webhook* para eventos de pagamento
-- ✅ Padrão *Transactional Outbox* para publicação confiável de eventos (via RabbitMQ) a partir de mudanças de estado no banco
-- ✅ Envio de e-mails transacionais/campanhas via Amazon SES
-- ✅ Cache com Redis
-- ✅ *Rate limiting* nas requisições (Bucket4j)
-- ✅ Documentação interativa da API via Swagger/OpenAPI
-- ✅ Migrações versionadas de banco de dados (Flyway para PostgreSQL e Neo4j Migrations para o grafo)
+A AutoSave centraliza as operações de uma newsletter gamer em uma API única. O projeto atende editores, revisores, administradores e assinantes, integrando o fluxo editorial, a cobrança recorrente e a entrega de e-mails.
 
----
+- O que faz: gerencia usuários, planos, contratos, conteúdos, campanhas, pagamentos e interações dos leitores;
+- Para quem foi desenvolvido: para a equipe responsável pela operação da newsletter AutoSave e para seus assinantes;
+- Problema solucionado: integra criação editorial, revisão, cobrança e envio em um único sistema;
+- Diferenciais: arquitetura modular orientada a domínio, Transactional Outbox com RabbitMQ, autenticação JWT por papéis, persistência em grafos com Neo4j e integrações com Mercado Pago e Amazon SES.
 
-## 🛠️ Tecnologias utilizadas
+## Demonstração
+
+Não há ambiente público configurado neste repositório. Após executar a aplicação localmente, os recursos estarão disponíveis em:
+
+- API: `http://localhost:8080`
+- Swagger: `http://localhost:8080/swagger-ui/index.html`
+
+### Capturas de tela
+
+Capturas de tela podem ser adicionadas quando estiverem disponíveis.
+
+## Funcionalidades
+
+- [x] Autenticação JWT e autorização por papéis;
+- [x] Gestão de usuários, planos de assinatura e contratos;
+- [x] Gestão de conteúdos e campanhas de e-mail;
+- [x] Fluxo de revisão e aprovação de campanhas;
+- [x] Registro de visualizações, curtidas e comentários em Neo4j;
+- [x] Pagamentos por cartão e Pix via Mercado Pago;
+- [x] Webhook para eventos de pagamento;
+- [x] Envio de e-mails transacionais e campanhas via Amazon SES;
+- [x] Transactional Outbox para publicação confiável de eventos;
+- [x] Cache com Redis e rate limiting com Bucket4j;
+- [x] Migrações com Flyway e Neo4j Migrations;
+- [x] Documentação OpenAPI/Swagger.
+
+## Tecnologias
 
 ### Back-end
 
-- [Java 23](https://www.oracle.com/java/)
-- [Spring Boot 3.5.4](https://spring.io/projects/spring-boot)
-- [Spring Web (MVC)](https://spring.io/projects/spring-framework)
-- [Spring Security](https://spring.io/projects/spring-security)
-- [Spring Data JPA](https://spring.io/projects/spring-data-jpa)
-- [Spring Data Neo4j](https://spring.io/projects/spring-data-neo4j)
-- [Spring Data Redis](https://spring.io/projects/spring-data-redis)
-- [Spring AMQP](https://spring.io/projects/spring-amqp) (RabbitMQ)
-- [Spring Mail](https://docs.spring.io/spring-framework/reference/integration/email.html)
-- [JJWT (JSON Web Token)](https://github.com/jwtk/jjwt)
-- [Bucket4j](https://bucket4j.com/) (rate limiting)
-- [Springdoc OpenAPI (Swagger)](https://springdoc.org/)
-- [Lombok](https://projectlombok.org/)
-- [AWS SDK for Java – SES](https://docs.aws.amazon.com/ses/)
-- [SDK Mercado Pago (Java)](https://github.com/mercadopago/sdk-java)
-- [Unirest Java](https://kong.github.io/unirest-java/)
+- Java 23;
+- Spring Boot 3.5.4;
+- Spring Web, Security, Data JPA, Data Redis e Data Neo4j;
+- Spring AMQP com RabbitMQ;
+- JJWT, Bucket4j e Springdoc OpenAPI;
+- AWS SDK para Amazon SES;
+- SDK do Mercado Pago.
 
 ### Banco de dados
 
-- PostgreSQL (dados relacionais: usuários, planos, contratos, pagamentos, conteúdo)
-- Neo4j (grafo de interações: visualizações, curtidas e comentários das campanhas)
-- Redis (cache e controle de acesso)
+- PostgreSQL;
+- Neo4j;
+- Redis.
 
-### Ferramentas
+### Ferramentas e infraestrutura
 
-- Git
-- GitHub
-- GitHub Actions (CI com Maven e análise estática via SonarCloud)
-- Docker / Docker Compose
-- Maven (com Maven Wrapper — `mvnw`)
+- Maven Wrapper;
+- Docker e Docker Compose;
+- Git e GitHub Actions;
+- SonarCloud;
+- Flyway e Neo4j Migrations.
 
----
+## Pré-requisitos
 
-## 📦 Pré-requisitos
+- [Git](https://git-scm.com/);
+- [JDK 23](https://jdk.java.net/23/);
+- [Docker](https://www.docker.com/) e Docker Compose;
+- Maven `>= 3.9`, opcionalmente substituído pelo Maven Wrapper.
 
-Antes de começar, certifique-se de ter instalado:
+Verifique a instalação:
 
-- [Git](https://git-scm.com/)
-- [JDK 23](https://jdk.java.net/23/)
-- Maven `>= 3.9` (opcional, o projeto inclui o Maven Wrapper `mvnw`)
-- [Docker](https://www.docker.com/) e Docker Compose (para subir PostgreSQL, Neo4j, Redis e RabbitMQ localmente)
-
-Verifique as versões:
-
-```
+```bash
 git --version
 java --version
 ./mvnw --version
 docker --version
 ```
 
----
-
-## 🚀 Instalação
+## Instalação
 
 ### 1. Clone o repositório
 
-```
+```bash
 git clone https://github.com/ok-kioo/autosave-backend.git
-```
-
-### 2. Entre na pasta
-
-```
 cd autosave-backend
 ```
 
-### 3. Configure as variáveis de ambiente
+### 2. Configure as variáveis de ambiente
 
-Crie um arquivo `.env` baseado no exemplo:
-
-```
+```bash
 cp .env.example .env
 ```
 
-Preencha as variáveis necessárias (veja a lista completa abaixo em [Variáveis de ambiente](#variáveis-de-ambiente)).
+Preencha o arquivo `.env` conforme a [Configuração](#configuração).
 
-### 4. Suba a infraestrutura com Docker Compose
+### 3. Suba a infraestrutura
 
-O projeto depende de PostgreSQL, Neo4j, Redis e RabbitMQ. Suba os serviços de desenvolvimento com:
-
-```
+```bash
 docker compose -f docker-compose-dev.yaml up -d
 ```
 
-### 5. Execute o projeto
+### 4. Execute a aplicação
 
-Usando o Maven Wrapper:
-
-```
+```bash
 ./mvnw spring-boot:run
 ```
 
-O projeto estará disponível em:
+A API estará disponível em `http://localhost:8080`. Flyway e Neo4j Migrations aplicam as migrações automaticamente durante a inicialização.
 
-```
-http://localhost:8080
-```
+## Configuração
 
-As migrações do PostgreSQL (Flyway) e do Neo4j são aplicadas automaticamente na inicialização.
+Configure no arquivo `.env` as credenciais e conexões necessárias:
 
-#### Variáveis de ambiente
+```env
+POSTGRES_DB=
+POSTGRES_USER=
+POSTGRES_PASSWORD=
+POSTGRES_URL=
 
-| Variável | Descrição |
-| --- | --- |
-| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_URL` | Credenciais e URL de conexão do PostgreSQL |
-| `API_ACCESS_TOKEN_REDIS` | Token de acesso relacionado ao Redis |
-| `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` | Conexão com o Redis |
-| `NEO4J_USER` / `NEO4J_PASSWORD` / `NEO4J_URI` | Conexão com o Neo4j |
-| `JWT_TOKEN_SECRET` / `JWT_TOKEN_EXPIRATION` | Segredo e tempo de expiração do token JWT |
-| `RABBITMQ_HOST` / `RABBITMQ_PORT` / `RABBITMQ_USER` / `RABBITMQ_PASSWORD` | Conexão com o RabbitMQ |
-| `SMTP_MAIL` / `AWS_REGION` | Configuração de envio de e-mails via Amazon SES |
-| `MP_ACCESS_TOKEN` / `MP_PUBLIC_KEY` / `MP_USER_ID` / `MP_USER_LOGIN` / `MP_PASSWORD` | Credenciais de integração com o Mercado Pago |
-| `BACKEND_URL` / `FRONTEND_URL` | URLs do back-end e do front-end da aplicação |
+REDIS_HOST=
+REDIS_PORT=
+REDIS_PASSWORD=
 
----
+NEO4J_USER=
+NEO4J_PASSWORD=
+NEO4J_URI=
 
-## 📖 Como usar
+JWT_TOKEN_SECRET=
+JWT_TOKEN_EXPIRATION=
 
-Depois de subir a infraestrutura e a aplicação, a API estará disponível em `http://localhost:8080`.
+RABBITMQ_HOST=
+RABBITMQ_PORT=
+RABBITMQ_USER=
+RABBITMQ_PASSWORD=
+RABBITMQ_USERNAME=
 
-### Documentação da API (Swagger)
+SMTP_MAIL=
+AWS_REGION=
 
-```
-http://localhost:8080/swagger-ui/index.html
-```
+MP_ACCESS_TOKEN=
+MP_PUBLIC_KEY=
+MP_USER_ID=
+MP_USER_LOGIN=
+MP_PASSWORD=
 
-### Exemplo — autenticação
-
-```
-POST http://localhost:8080/auth/login
-Content-Type: application/json
-
-{
-  "email": "usuario@exemplo.com",
-  "password": "sua-senha"
-}
+BACKEND_URL=
+FRONTEND_URL=
 ```
 
-A resposta traz o usuário autenticado e o token JWT, que deve ser enviado no header `Authorization` das demais requisições.
+O arquivo `.env.example` contém os nomes das variáveis utilizadas pelo projeto. Nunca compartilhe credenciais, tokens ou arquivos `.env` em repositórios públicos.
 
-Os principais grupos de endpoints disponíveis são:
+## Testes
 
-- `/auth` — autenticação
-- `/users` — gestão de usuários
-- `/email/content` — conteúdos de e-mail
-- `/email/campaign` — campanhas de e-mail e revisões
-- `/email/campaign/node` — interações (visualizações, curtidas, comentários)
-- `/subscription` — planos de assinatura
-- `/contract` — contratos de plano
-- `/payment/methods` — métodos de pagamento
-- `/payload` — payloads de pagamento
-- `/webhooks/mercadopago` — webhook do Mercado Pago
+Execute os testes unitários:
 
----
-
-## 🧪 Testes
-
-Execute os testes com:
-
-```
+```bash
 ./mvnw test
 ```
 
-Para gerar o pacote executando os testes:
+Gere o pacote executando a suíte de testes:
 
-```
+```bash
 ./mvnw clean install
 ```
 
-A esteira de CI (GitHub Actions) executa automaticamente o build e os testes a cada push/PR para a branch `development`, além de rodar análise estática de código via SonarCloud.
+A esteira de CI executa build e testes em pushes e pull requests da branch `development` e realiza análise no SonarCloud.
 
----
+## Docker
 
-## 🐳 Docker
+Inicie os serviços de infraestrutura:
 
-O projeto utiliza Docker Compose para orquestrar sua infraestrutura de desenvolvimento (PostgreSQL, Neo4j, Redis e RabbitMQ).
-
-### Executar os serviços de infraestrutura
-
-```
+```bash
 docker compose -f docker-compose-dev.yaml up -d
 ```
 
-Para interromper:
+Interrompa os serviços:
 
-```
+```bash
 docker compose -f docker-compose-dev.yaml down
 ```
 
-> A aplicação Spring Boot em si é executada localmente via `./mvnw spring-boot:run` (ou pelo `.jar` gerado); o `docker-compose-dev.yaml` fornecido não inclui um serviço para a aplicação.
+O Docker Compose disponibiliza PostgreSQL, Neo4j, Redis e RabbitMQ. A aplicação Spring Boot deve ser executada separadamente com o Maven Wrapper.
 
----
+## Estrutura do Projeto
 
-## 📁 Estrutura do projeto
-
-```
+```text
 autosave-backend/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/signature/autosave/
-│   │   │   ├── controller/       # Controllers REST (auth, user, email, contract, node, payment, subscription, webhook)
-│   │   │   ├── infra/            # Configurações, filtros, componentes de infraestrutura (JWT, cache, e-mail, gateway de pagamento)
-│   │   │   ├── modules/          # Domínio da aplicação, organizado por módulo:
-│   │   │   │   ├── auth/         #   - autenticação
-│   │   │   │   ├── user/         #   - usuários
-│   │   │   │   ├── contract/     #   - contratos de plano
-│   │   │   │   ├── email/        #   - conteúdo e campanhas de e-mail (+ nós de interação)
-│   │   │   │   ├── outbox/       #   - padrão Transactional Outbox
-│   │   │   │   ├── payment/      #   - métodos de pagamento e payloads
-│   │   │   │   └── subscription/ #   - planos de assinatura
-│   │   │   └── AutosaveApplication.java
+│   │   │   ├── controller/
+│   │   │   ├── infra/
+│   │   │   └── modules/
 │   │   └── resources/
 │   │       ├── application.properties
-│   │       ├── db/postgres/migrations/   # Migrações Flyway (PostgreSQL)
-│   │       ├── db/neo4j/migrations/      # Migrações Neo4j
-│   │       └── templates/                # Templates de e-mail
-│   └── test/                     # Testes unitários dos serviços
-├── .github/workflows/            # Pipelines de CI (Maven, Sonar, Release)
+│   │       ├── db/
+│   │       └── templates/
+│   └── test/java/com/signature/autosave/
+├── .github/workflows/
 ├── .env.example
 ├── docker-compose-dev.yaml
 ├── pom.xml
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
-Cada módulo de domínio segue, em geral, a mesma organização interna: `domain/entity`, `domain/enums`, `domain/repository`, `dto`, `service` (e, quando aplicável, `builder` e `service/events`).
+Os módulos de domínio são organizados em entidades, enums, repositórios, DTOs e serviços. Os principais módulos são autenticação, usuários, contratos, e-mail, outbox, pagamento e assinaturas.
+
+## Contribuição
+
+Contribuições são bem-vindas. Antes de contribuir, consulte [CONTRIBUTING.md](CONTRIBUTING.md) para conhecer as diretrizes e os padrões do projeto.
+
+Este projeto utiliza [Conventional Commits](https://www.conventionalcommits.org/) para padronização das mensagens de commit.
+
+Ao contribuir, você concorda que suas contribuições serão disponibilizadas nos termos da licença MIT deste repositório.
+
+## Licença
+
+Este projeto está licenciado sob os termos da [MIT License](LICENSE).
+
+## Suporte
+
+Para reportar um problema ou sugerir uma melhoria, abra uma issue com:
+
+- descrição do problema;
+- etapas para reprodução;
+- comportamento esperado e comportamento observado;
+- logs ou mensagens de erro relevantes;
+- sistema operacional e versões do JDK e Docker;
+- versão utilizada.
+
+## Contribuidores
+
+<a href="https://github.com/ok-kioo">
+  <img width="100" height="100" alt="ok-kioo" src="https://github.com/user-attachments/assets/f7da043e-005d-4c5c-a4ab-75fdec3ed861">
+</a>
 
 ---
 
-## 📄 Licença
+<div align="center">
 
-Este projeto está licenciado sob a MIT License.
+### AutoSave 
 
-Consulte o arquivo [LICENSE](https://github.com/ok-kioo/autosave-backend/blob/main/LICENSE) para obter o texto completo da licença.
+**Seu portal de notícias geek**
 
----
+<p align="center">
+  <a href="https://github.com/ok-kioo/autosave-backend">
+    <img src="https://img.shields.io/badge/⭐-Favorite_o_projeto-yellow" alt="Star no projeto">
+  </a>
+</p>
 
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas!
-
-- siga o padrão descrito em [CONTRIBUTING.md](https://github.com/ok-kioo/autosave-backend/blob/main/CONTRIBUTING.md);
-- utilize Conventional Commits;
-- concorde com o licenciamento MIT para suas contribuições.
-
-## Convenção de commits
-
-Este projeto utiliza [Conventional Commits](https://www.conventionalcommits.org/).
-
----
-
-## ⭐ Apoie o projeto
-
-Se este projeto foi útil para você, considere:
-
-- ⭐ Dar uma estrela no repositório;
-- 🐛 Reportar problemas;
-- 💡 Sugerir melhorias;
-- 🤝 Contribuir com código;
-- 📢 Compartilhar o projeto.
-
-**Obrigado por apoiar o projeto! ❤️**
-
----
-
-## 📞 Suporte
-
-Encontrou um problema?
-
-Abra uma Issue descrevendo:
-
-1. O problema encontrado;
-2. Como reproduzi-lo;
-3. O comportamento esperado;
-4. O comportamento atual;
-5. Logs ou mensagens de erro;
-6. Sistema operacional, versão do JDK e do Docker;
-7. Versão do projeto.
-
----
-
-## 📚 Documentação
-
-A documentação do projeto pode ser organizada nos seguintes recursos:
-
-- [Documentação principal (este README)](https://github.com/ok-kioo/autosave-backend/blob/main/README.md)
-- Documentação interativa da API (Swagger UI), disponível em `/swagger-ui/index.html` após executar o projeto localmente
-
----
-
-Desenvolvido com ❤️ pela equipe **ok-kioo**
-
-[⭐ Star este projeto](https://github.com/ok-kioo/autosave-backend)
+</div>
